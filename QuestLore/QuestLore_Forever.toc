@@ -35,6 +35,7 @@ Narratives_de.lua
 Narratives_pt.lua
 Narratives_pl.lua
 Narratives_ru.lua
+Narratives_ko.lua
 Origins_Stories.lua
 Origins.lua
 Model.lua

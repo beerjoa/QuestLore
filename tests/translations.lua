@@ -35,3 +35,86 @@ for _,lang in ipairs({"fr","de","pt","pl","ru"}) do
     assert(intro.language==lang and intro.body==origins["Scourge:PRIEST"],"translated origin selection")
 end
 print("PASS: 26,295 translated quest summaries and 450 introductions; exhaustive selection, no empty/English fallback/sentinel, localized client titles and summary-only history")
+
+-- Lua 5.1 has no UTF-8 library. Validate the decoded value so escaping
+-- cannot hide invalid bytes, and require at least one Hangul syllable.
+local function hasValidHangul(text)
+    local index, hangul = 1, false
+    while index <= #text do
+        local first = text:byte(index)
+        local size, value, minimum
+        if first < 128 then size, value, minimum = 1, first, 0
+        elseif first >= 194 and first <= 223 then size, value, minimum = 2, first - 192, 128
+        elseif first >= 224 and first <= 239 then size, value, minimum = 3, first - 224, 2048
+        elseif first >= 240 and first <= 244 then size, value, minimum = 4, first - 240, 65536
+        else return false end
+        for offset = 1, size - 1 do
+            local byte = text:byte(index + offset)
+            if not byte or byte < 128 or byte > 191 then return false end
+            value = value * 64 + byte - 128
+        end
+        if value < minimum or value > 0x10FFFF or (value >= 0xD800 and value <= 0xDFFF) then return false end
+        if value >= 0xAC00 and value <= 0xD7A3 then hangul = true end
+        index = index + size
+    end
+    return hangul
+end
+
+local function assertKoreanBank(bank, base)
+    assert(type(bank)=="table", "missing Korean quest bank")
+    assert(count(bank)==count(base), "Korean quest bank count differs from source")
+    for id,original in pairs(base) do
+        local text=bank[id]
+        assert(type(text)=="string" and text:find("%S") and text~=original.en, "missing or untranslated Korean quest "..id)
+        assert(hasValidHangul(text), "invalid UTF-8 or no Hangul syllable in Korean quest "..id)
+        assert(not text:find("ZXQ") and not text:find("<unk>") and not text:find("__P%d"), "unresolved Korean marker in quest "..id)
+    end
+end
+
+local function assertKoreanAssignments(file, base)
+    local previous, rows = 0, 0
+    for line in file:lines() do
+        if line~="" and not line:find("^%-%-") and line~="local _, ns = ..."
+            and line~="ns.NarrativeTranslations = ns.NarrativeTranslations or {}"
+            and line~="ns.NarrativeTranslations.ko = {}" then
+            local key, body=line:match('^ns%.NarrativeTranslations%.ko%[(%d+)%] = "(.*)"$')
+            local id=tonumber(key)
+            assert(id and base[id] and id>previous and not body:gsub("\\.", ""):find('"', 1, true),
+                "malformed, unknown, duplicate or unordered Korean row: "..line)
+            previous, rows=id, rows+1
+        end
+    end
+    assert(rows==count(base), "Korean assignment count differs from source")
+end
+
+local function assertKoreanRowOrder(path, base)
+    local file=assert(io.open(path, "r"), "missing Korean quest bank file: "..path)
+    local ok, failure=pcall(assertKoreanAssignments, file, base)
+    file:close()
+    assert(ok, failure)
+end
+
+local fixture={[1]={en="A quest."}}
+assert(pcall(assertKoreanBank, {[1]="멀록을 찾아간다."}, fixture))
+for _,bad in ipairs({{}, {[2]="멀록"}, {[1]="멀록", [2]="멀록"},
+    {[1]=""}, {[1]="A quest."}, {[1]="Arugal"}, {[1]="멀록 ZXQ"},
+    {[1]="멀록 <unk>"}, {[1]="멀록 __P0"}, {[1]="멀록\192\175"},
+    {[1]="멀록\237\160\128"}, {[1]="멀록\244\144\128\128"},
+    {[1]="멀록\226!"}, {[1]="멀록\226"}, {[1]="멀록\224\128\175"}}) do
+    assert(not pcall(assertKoreanBank, bad, fixture), "invalid Korean fixture passed")
+end
+local duplicate=assert(io.tmpfile())
+assert(duplicate:write('ns.NarrativeTranslations.ko[1] = "멀록"\n'))
+assert(duplicate:seek("set"))
+assert(pcall(assertKoreanAssignments, duplicate, fixture), "valid Korean assignment failed")
+assert(duplicate:seek("end"))
+assert(duplicate:write('ns.NarrativeTranslations.ko[1] = "다른 멀록"\n'))
+assert(duplicate:seek("set"))
+local duplicateOK=pcall(assertKoreanAssignments, duplicate, fixture)
+duplicate:close()
+assert(not duplicateOK, "duplicate Korean assignment passed")
+
+assertKoreanRowOrder(root.."/QuestLore/Narratives_ko.lua", ns.Narratives)
+load("Narratives_ko.lua")
+assertKoreanBank(ns.NarrativeTranslations.ko, ns.Narratives)
+print("PASS: 5,259 Korean quest summaries; exact IDs and row order, valid UTF-8/Hangul and no English fallback or sentinels")

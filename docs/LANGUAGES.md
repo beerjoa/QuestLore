@@ -37,6 +37,27 @@ articles by AI authors after raw automatic-translation experiments failed
 semantic review. English proper names and article titles are retained. They
 are not official localized client descriptions or native-human-certified prose.
 
+## Korean quest summaries (beta)
+
+The Korean bank covers all 5,259 quest summaries. It was drafted offline from
+QuestLore's English summaries at `25e3f69e1304851e538de2f755f2f2aac3e56d2e`
+with HY-MT1.5-1.8B, not from original Korean quest descriptions. Following the
+French, German, Brazilian Portuguese and Russian banks, it retains English
+proper names in the summary (including the named power `Light`) and translates
+ordinary terms such as “murloc” (`멀록`). Where the game supplies a quest title,
+the title still follows the game client.
+
+All 5,259 entries were checked for exact quest IDs, valid Korean UTF-8 text and
+absence of placeholder markers; 4,801 entries also had protected name spans
+checked. AI-assisted bilingual editing covered 785 entries, including at least
+five from each of 106 batches. Identical-source variants and a repeated crafting
+order template reused verified wording with each item's name checked. No fluent
+human reviewer has signed off on the corpus; the checks do not verify the
+meaning or readability of every summary.
+
+Korean does not include race/class introductions, encyclopedia articles, or
+release-note bodies. The original quest reader still shows game-client text.
+
 ## Encyclopedia languages
 
 All 2,163 encyclopedia entities have articles in English, Latin American Spanish,
