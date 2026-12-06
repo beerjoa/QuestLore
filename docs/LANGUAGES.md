@@ -47,13 +47,14 @@ proper names in the summary (including the named power `Light`) and translates
 ordinary terms such as “murloc” (`멀록`). Where the game supplies a quest title,
 the title still follows the game client.
 
-All 5,259 entries were checked for exact quest IDs, valid Korean UTF-8 text and
-absence of placeholder markers; 4,801 entries also had protected name spans
-checked. AI-assisted bilingual editing covered 785 entries, including at least
-five from each of 106 batches. Identical-source variants and a repeated crafting
-order template reused verified wording with each item's name checked. No fluent
-human reviewer has signed off on the corpus; the checks do not verify the
-meaning or readability of every summary.
+All 5,259 entries were checked for exact quest IDs, valid UTF-8, Hangul, and
+unexpected characters or placeholder markers; 4,801 entries also had protected
+name spans checked. AI-assisted bilingual editing covered 785 entries, including
+at least five from each of 106 batches. Identical-source variants and a repeated
+crafting order template reused verified wording with each item's name checked.
+A separate branch review led to corrections in 14 summaries. No fluent human
+reviewer has signed off on the corpus; the checks do not verify the meaning or
+readability of every summary.
 
 On `koKR`, automatic interface selection uses Korean; automatic story selection
 still uses English. To read Korean summaries, choose **한국어 (베타)** under **Story

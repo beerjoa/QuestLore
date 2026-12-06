@@ -37,7 +37,8 @@ end
 print("PASS: 26,295 translated quest summaries and 450 introductions; exhaustive selection, no empty/English fallback/sentinel, localized client titles and summary-only history")
 
 -- Lua 5.1 has no UTF-8 library. Validate the decoded value so escaping
--- cannot hide invalid bytes, and require at least one Hangul syllable.
+-- cannot hide invalid bytes or unexpected script. Allow Hangul, printable
+-- ASCII (including English names), and the corpus's typographic quotes.
 local function hasValidHangul(text)
     local index, hangul = 1, false
     while index <= #text do
@@ -54,7 +55,12 @@ local function hasValidHangul(text)
             value = value * 64 + byte - 128
         end
         if value < minimum or value > 0x10FFFF or (value >= 0xD800 and value <= 0xDFFF) then return false end
-        if value >= 0xAC00 and value <= 0xD7A3 then hangul = true end
+        if value >= 0xAC00 and value <= 0xD7A3 then
+            hangul = true
+        elseif not ((value >= 0x20 and value <= 0x7E) or value == 0x2018 or value == 0x2019
+            or value == 0x201C or value == 0x201D or value == 0x300C or value == 0x300D) then
+            return false
+        end
         index = index + size
     end
     return hangul
@@ -66,7 +72,7 @@ local function assertKoreanBank(bank, base)
     for id,original in pairs(base) do
         local text=bank[id]
         assert(type(text)=="string" and text:find("%S") and text~=original.en, "missing or untranslated Korean quest "..id)
-        assert(hasValidHangul(text), "invalid UTF-8 or no Hangul syllable in Korean quest "..id)
+        assert(hasValidHangul(text), "invalid UTF-8, unexpected character or no Hangul syllable in Korean quest "..id)
         assert(not text:find("ZXQ") and not text:find("<unk>") and not text:find("__P%d"), "unresolved Korean marker in quest "..id)
     end
 end
@@ -96,6 +102,11 @@ end
 
 local fixture={[1]={en="A quest."}}
 assert(pcall(assertKoreanBank, {[1]="멀록을 찾아간다."}, fixture))
+local namedFixture={[7627]={en="Gorzeeki builds the wheel for Xoroth."}}
+for _,fragment in ipairs({"그로зеeki", "고ولاش", "피न", "인스트ิน"}) do
+    local text=fragment.." 뒤에 Gorzeeki와 Xoroth가 나옵니다."
+    assert(not pcall(assertKoreanBank, {[7627]=text}, namedFixture), "mixed-script Korean fixture passed: "..fragment)
+end
 for _,bad in ipairs({{}, {[2]="멀록"}, {[1]="멀록", [2]="멀록"},
     {[1]=""}, {[1]="A quest."}, {[1]="Arugal"}, {[1]="멀록 ZXQ"},
     {[1]="멀록 <unk>"}, {[1]="멀록 __P0"}, {[1]="멀록\192\175"},
@@ -116,7 +127,18 @@ assert(not duplicateOK, "duplicate Korean assignment passed")
 
 assertKoreanRowOrder(root.."/QuestLore/Narratives_ko.lua", ns.Narratives)
 load("Narratives_ko.lua")
-assertKoreanBank(ns.NarrativeTranslations.ko, ns.Narratives)
+local korean=ns.NarrativeTranslations.ko
+assertKoreanBank(korean, ns.Narratives)
+-- Keep the actor, handoff destination and item explicit in these parallel summaries.
+assert(korean[7627]:find("바퀴는 소환진의", 1, true), "Korean quest 7627: the wheel contains the summoning energy")
+for _,id in ipairs({7905,7926}) do
+    assert(korean[id]:find("홍보용 교환권을", 1, true) and korean[id]:find("장터 안에 있는 Gelvas Grimgate에게", 1, true),
+        "Korean quest "..id..": bring the voucher to Gelvas Grimgate inside the fair")
+end
+for _,id in ipairs({7907,7927,7928,7929}) do
+    assert(korean[id]:find("Darkmoon Faire에 카드 한 벌을 가져오라는", 1, true),
+        "Korean quest "..id..": bring the complete deck, not the ninth card")
+end
 ns.db.language="ko"
 for id,body in pairs(ns.NarrativeTranslations.ko) do
     local model=ns.Model.Build({id=id,title="클라이언트 제목"})
