@@ -15,7 +15,7 @@ French, German, Portuguese or Russian quest descriptions. The addon options expl
 distinction. A missing translated entry falls back to English with its actual
 language retained in the model metadata.
 
-Automatic summary language selection keeps the established Spanish/English defaults: esMX/esES use Latin American Spanish and other clients use English. French, German, Brazilian Portuguese and Russian beta banks require an explicit per-character manual choice while editorial review is incomplete. Locale resolution also recognizes ptPT as the Brazilian Portuguese bank when explicitly requested.
+Automatic summary language selection keeps the established Spanish/English defaults: esMX/esES use Latin American Spanish and other clients use English. French, German, Brazilian Portuguese, Russian and Korean beta banks require an explicit per-character manual choice while editorial review is incomplete. Locale resolution also recognizes ptPT as the Brazilian Portuguese bank when explicitly requested.
 
 ## Polish community contribution
 
@@ -55,8 +55,20 @@ order template reused verified wording with each item's name checked. No fluent
 human reviewer has signed off on the corpus; the checks do not verify the
 meaning or readability of every summary.
 
-Korean does not include race/class introductions, encyclopedia articles, or
-release-note bodies. The original quest reader still shows game-client text.
+On `koKR`, automatic interface selection uses Korean; automatic story selection
+still uses English. To read Korean summaries, choose **한국어 (베타)** under **Story
+language**. Choose **한국어** under **Interface language** to use Korean menus
+with another game locale. The settings are saved separately per character.
+
+Race/class introductions and release-note bodies fall back to English. Korean
+summaries have no encyclopedia links; selecting an English summary restores its
+English links independently of the interface setting. The original quest reader
+still shows game-client text.
+
+Layout was tested with the Lua UI harness, not in the Forever client. Hangul
+rendering on Korean and non-Korean clients is unverified; QuestLore uses the
+client's fonts and bundles none. Korean speakers can help improve the beta by
+reporting awkward phrasing or missing glyphs with the quest ID and game locale.
 
 ## Encyclopedia languages
 
@@ -76,9 +88,9 @@ not establish complete semantic accuracy or native-language review.
 ## Interface language
 
 The interface is available in English, Latin American Spanish, French, German,
-Brazilian Portuguese, Polish and Russian. **Interface language** has its own per-character
-selector, separate from **Story language**. Its automatic mode recognizes
-enUS/enGB, esMX/esES, frFR, deDE, ptBR/ptPT, plPL and ruRU; other game locales use English.
+Brazilian Portuguese, Polish, Russian and Korean. **Interface language** has its own
+per-character selector, separate from **Story language**. Its automatic mode recognizes
+enUS/enGB, esMX/esES, frFR, deDE, ptBR/ptPT, plPL, ruRU and koKR; other game locales use English.
 The narrative automatic policy described above is unchanged.
 
 Switching the interface updates the settings, history category, tracker heading,

@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: QuestLore
-## Notes: Quest stories beside your tracker. Interface in English, Spanish, French, German, Portuguese, Polish and Russian.
+## Notes: Quest stories beside your tracker. Interface in English, Spanish, French, German, Portuguese, Polish, Russian and Korean.
 ## Notes-esES: El hilo de la misión: un resumen de por qué estás haciendo tu misión activa.
 ## Notes-esMX: El contexto de tu misión activa, junto al rastreador de misiones.
 ## Notes-frFR: Le contexte de votre quête active, à côté du suivi des objectifs.

@@ -198,7 +198,7 @@ function Options:Create()
     self.uiLanguageLabel = panel:CreateFontString(nil,"ARTWORK","GameFontNormal")
     self.uiLanguageLabel:SetJustifyH("LEFT"); self.uiLanguageLabel:SetWordWrap(true)
     self.uiLanguageChoices = {}
-    for _, choice in ipairs({{"auto","Automático (idioma del juego)"},{"es","Español (Latinoamérica)"},{"en","English"},{"fr","Français"},{"de","Deutsch"},{"pt","Português (Brasil)"},{"pl","Polski"},{"ru","Русский"}}) do
+    for _, choice in ipairs({{"auto","Automático (idioma del juego)"},{"es","Español (Latinoamérica)"},{"en","English"},{"fr","Français"},{"de","Deutsch"},{"pt","Português (Brasil)"},{"pl","Polski"},{"ru","Русский"},{"ko","한국어"}}) do
         local button=CreateFrame("CheckButton",nil,panel,"InterfaceOptionsCheckButtonTemplate")
         button.language,button.caption=choice[1],choice[2]
         button.label=button:CreateFontString(nil,"ARTWORK","GameFontHighlight")
@@ -213,7 +213,7 @@ function Options:Create()
     self.languageLabel:SetJustifyH("LEFT"); self.languageLabel:SetWordWrap(true)
     self.languageLabel:SetPoint("TOPLEFT", 16, -96)
     self.languageChoices = {}
-    for i, choice in ipairs({{"auto","Automático (idioma del juego)"},{"es","Español (Latinoamérica)"},{"en","English"},{"fr","Français (traduction)"},{"de","Deutsch (Übersetzung)"},{"pt","Português (Brasil, tradução)"},{"pl","Polski"},{"ru","Русский (перевод)"}}) do
+    for i, choice in ipairs({{"auto","Automático (idioma del juego)"},{"es","Español (Latinoamérica)"},{"en","English"},{"fr","Français (traduction)"},{"de","Deutsch (Übersetzung)"},{"pt","Português (Brasil, tradução)"},{"pl","Polski"},{"ru","Русский (перевод)"},{"ko","한국어 (베타)"}}) do
         local button = CreateFrame("CheckButton", nil, panel, "InterfaceOptionsCheckButtonTemplate")
         button:SetPoint("TOPLEFT", 16, -120-(i-1)*28)
         button.language, button.caption = choice[1], choice[2]

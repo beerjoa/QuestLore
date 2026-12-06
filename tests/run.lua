@@ -714,7 +714,7 @@ window:SetMinimized(true)
 local function loginCharacter(db)
     QuestLoreCharacterDB=db
     local character={}
-    for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
+    for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Narratives_ko.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
         loadModule(file,character)
     end
     local event=frames[#frames]
@@ -774,9 +774,10 @@ native.Window:SetMinimized(true)
 assert(native.Window.frame:GetHeight()==native.Window:GetHeaderHeight() and not native.Window.scroll:IsShown(),"minimized tracker keeps only Lore header")
 print("PASS: transparent tracker section, fixed Lore header, yellow quest title and white summary")
 
-for _, locale in ipairs({"enUS","enGB","koKR","zhCN"}) do
-    equal(ns.Locale.Resolve(locale),"en","non-Spanish game locale defaults to English")
+for _, locale in ipairs({"enUS","enGB","zhCN"}) do
+    equal(ns.Locale.Resolve(locale),"en","English and unsupported client locales resolve to English")
 end
+equal(ns.Locale.Resolve("koKR"),"ko","Korean is a supported native interface language")
 equal(ns.Locale.Resolve("ruRU"),"ru","Russian is a supported explicit narrative and native UI language")
 equal(ns.Locale.Resolve("esMX"),"es","Latin American Spanish auto language")
 equal(ns.Locale.Resolve("esES"),"es","European Spanish auto language")
@@ -837,6 +838,18 @@ check(guarded:Current().kind~="story","history never promotes an ID with rejecte
 native.locale="esMX"
 local uncertain=native.Model.Build({id=777777,title="Una misión sin traducir",description="Hay un problema en el bosque."},"en")
 check(uncertain.kind=="preview" and uncertain.body:find("bosque",1,true) and uncertain.language=="es","missing summary explicitly uses client-language original preview")
+do
+    local koreanGuard=native.Model.Build({id=12,title="Changed quest",description="El rey te envía a una isla nueva."},"ko")
+    check(native.NarrativeTranslations.ko[12] and koreanGuard.guardRejected and koreanGuard.kind=="preview",
+        "source guard takes precedence over a Korean bank row")
+    local archive=native.History.New()
+    archive:Update(koreanGuard)
+    equal(#archive.entries,0,"guarded original preview is not archived")
+    local unknown=native.Model.Build({id=777777,title="Una misión sin traducir",description="Hay un problema en el bosque."},"ko")
+    check(unknown.kind=="preview","unknown quest uses an original preview with Korean selected")
+    archive:Update(unknown)
+    equal(#archive.entries,0,"unknown original preview is not archived")
+end
 print("PASS: "..totalBilingual.." bilingual narrative IDs, source-change guard and no mixed-language fallback")
 
 check(ns.NarrativeCoverage.pending==0,"no unclassified catalog quest IDs remain")

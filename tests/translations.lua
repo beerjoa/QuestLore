@@ -117,4 +117,13 @@ assert(not duplicateOK, "duplicate Korean assignment passed")
 assertKoreanRowOrder(root.."/QuestLore/Narratives_ko.lua", ns.Narratives)
 load("Narratives_ko.lua")
 assertKoreanBank(ns.NarrativeTranslations.ko, ns.Narratives)
-print("PASS: 5,259 Korean quest summaries; exact IDs and row order, valid UTF-8/Hangul and no English fallback or sentinels")
+ns.db.language="ko"
+for id,body in pairs(ns.NarrativeTranslations.ko) do
+    local model=ns.Model.Build({id=id,title="클라이언트 제목"})
+    assert(model.kind=="story" and model.body==body and model.language=="ko" and model.requestedLanguage=="ko" and not model.translationFallback,"Korean selected bank: "..id)
+    assert(model.title=="클라이언트 제목","Korean summary preserves client title: "..id)
+end
+local intro=ns.Origins.Build({race="Scourge",class="PRIEST",faction="Horde"})
+assert(intro.language=="en" and intro.requestedLanguage=="ko" and intro.translationFallback
+    and intro.body==ns.OriginStories.en["Scourge:PRIEST"],"Korean introductions fall back to English")
+print("PASS: 5,259 Korean quest summaries; exact IDs and row order, UTF-8/Hangul, client titles and English introduction fallback")

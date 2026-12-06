@@ -48,6 +48,7 @@ return function(env)
         {title="A New Plague",body=ns.Narratives[367].en},
         {title=string.rep("Un informe pendiente ",5),body=string.rep("Primera parte de la investigación. ",10).."\n\n"..string.rep("La última línea también debe poder leerse. ",12)},
         {title="Un nombre extenso",body=string.rep("Unapalabraextremadamentelarga",20)},
+        {title="클라이언트 제목",body=string.rep(ns.NarrativeTranslations.ko[363].."\n\n",4),language="ko"},
     }
     local checks=0
     local function verify(label)
@@ -82,7 +83,7 @@ return function(env)
             for _,room in ipairs({120,240,900}) do
                 cap=room
                 for index,story in ipairs(scenarios) do
-                    window:Render({key="matrix:"..index,title=story.title,body=story.body,kind="story",source=""})
+                    window:Render({key="matrix:"..index,title=story.title,body=story.body,kind="story",source="",language=story.language})
                     host:MarkDirty();env.tick(0.2)
                     verify(w.."/"..font.."/"..room.."/"..index)
                 end

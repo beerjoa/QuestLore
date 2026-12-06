@@ -1,6 +1,6 @@
 # QuestLore — El hilo de la misión
 
-QuestLore explica por qué tu personaje está haciendo su misión activa en **WoW: Forever**. Incluye 5.259 resúmenes en inglés y español latinoamericano y añade traducciones provisionales al francés, alemán, portugués de Brasil y ruso.
+QuestLore explica por qué tu personaje está haciendo su misión activa en **WoW: Forever**. Incluye 5.259 resúmenes en inglés y español latinoamericano y añade traducciones provisionales al francés, alemán, portugués de Brasil, ruso y coreano.
 
 La versión **0.18.0-beta11** añade ruso, acorta el aviso de actualización y permite leer las últimas cinco versiones desde las opciones. Alemán sigue disponible.
 
@@ -8,7 +8,9 @@ La versión **0.18.0-beta11** añade ruso, acorta el aviso de actualización y p
 
 En **Opciones → AddOns → QuestLore** puedes elegir el idioma del resumen. El modo automático mantiene español LA para clientes españoles e inglés para el resto; los idiomas beta se eligen manualmente mientras continúa su revisión. Los idiomas base son inglés y español latinoamericano; la revisión de los nombres originales de esMX sigue en curso. Un cliente español de España usa por ahora el banco latinoamericano.
 
-Los resúmenes nuevos en francés, alemán, portugués de Brasil y ruso se traducen desde el inglés y conservan los nombres propios en inglés dentro del resumen. El título mostrado se obtiene del cliente en el idioma del juego, independientemente del idioma elegido para el resumen. Son traducciones automáticas provisionales con comprobaciones y correcciones parciales; no se presentan como textos originales oficiales de esos idiomas. El aviso de las opciones explica esta diferencia.
+Los resúmenes en francés, alemán, portugués de Brasil, ruso y coreano se traducen desde el inglés y conservan los nombres propios en inglés dentro del resumen. El título mostrado se obtiene del cliente en el idioma del juego, independientemente del idioma elegido para el resumen. Son traducciones automáticas provisionales con comprobaciones y correcciones parciales; no se presentan como textos originales oficiales de esos idiomas. El aviso de las opciones explica esta diferencia.
+
+Con un cliente `koKR`, la interfaz automática usa coreano y los relatos automáticos siguen en inglés. Elige **한국어 (베타)** para los resúmenes en coreano. Las introducciones y las notas de versión quedan en inglés, y los resúmenes en coreano no tienen enlaces a la enciclopedia. Consulta [la cobertura y los límites de la beta](docs/LANGUAGES.md#korean-quest-summaries-beta).
 
 ## Leer texto completo
 
@@ -20,13 +22,13 @@ El texto completo usa el **idioma del cliente del juego**, aunque hayas elegido 
 
 ## Ventana y opciones
 
-La enciclopedia incluye **2,163 entidades y 15,141 artículos** en los siete idiomas del addon. Las fichas en francés, alemán, portugués de Brasil y ruso son traducciones provisionales del inglés y conservan sus nombres propios, títulos y alias. Los nombres reconocidos en los resúmenes, el historial y las introducciones aparecen en amarillo, sin subrayado. Al pulsarlos se abre su ficha en el idioma del relato, con vínculos a otras entradas relacionadas y sin cambiar la misión activa. El lector se puede mover, redimensionar y desplazar; no tiene un índice para navegar libremente.
+La enciclopedia incluye **2,163 entidades y 15,141 artículos** en siete idiomas; no incluye artículos en coreano. Las fichas en francés, alemán, portugués de Brasil y ruso son traducciones provisionales del inglés y conservan sus nombres propios, títulos y alias. Los nombres reconocidos en los resúmenes, el historial y las introducciones aparecen en amarillo, sin subrayado. Al pulsarlos se abre su ficha en el idioma del relato, con vínculos a otras entradas relacionadas y sin cambiar la misión activa. El lector se puede mover, redimensionar y desplazar; no tiene un índice para navegar libremente.
 
 Las fichas emplean nombres de las fuentes originales de cada idioma y evitan revelar identidades ocultas o desenlaces posteriores. Los nombres sin una identificación revisada permanecen como texto normal. Consulta la [cobertura y las fuentes](docs/ENCYCLOPEDIA.md).
 
 Puedes activar **Mostrar fondo** y ajustar **Transparencia del fondo** entre 0 % (opaco) y 100 % (transparente). Se aplica al instante sin atenuar el texto y funciona tanto adjunto al rastreador como separado. Las preferencias se guardan por personaje; el fondo está desactivado inicialmente.
 
-La interfaz está disponible en español latinoamericano, inglés, francés, alemán, portugués de Brasil y ruso. En las opciones puedes elegir su idioma por separado del de los resúmenes. El modo automático de la interfaz usa el idioma del juego cuando está disponible y, en caso contrario, inglés. Ambas preferencias se guardan por personaje; cambiar los menús no cambia el idioma de los relatos ni el texto original del juego.
+La interfaz está disponible en español latinoamericano, inglés, francés, alemán, portugués de Brasil, polaco, ruso y coreano. En las opciones puedes elegir su idioma por separado del de los resúmenes. El modo automático de la interfaz usa el idioma del juego cuando está disponible y, en caso contrario, inglés. Ambas preferencias se guardan por personaje; cambiar los menús no cambia el idioma de los relatos ni el texto original del juego.
 
 Lore se adjunta al final del rastreador cuando está disponible la integración de ForeverCore. Puedes separarlo desde las opciones, moverlo arrastrando la cabecera y cambiar el tamaño desde la esquina inferior derecha. Si la caja separada es más ancha que alta, muestra el título centrado en la cabecera y el resumen justificado.
 

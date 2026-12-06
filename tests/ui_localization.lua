@@ -2,7 +2,7 @@
 return function(env)
     local originalGetLocale=GetLocale
     for _, pair in ipairs({{"esMX","es"},{"esES","es"},{"enUS","en"},{"enGB","en"},
-        {"frFR","fr"},{"deDE","de"},{"ptBR","pt"},{"ptPT","pt"},{"plPL","pl"},{"ruRU","ru"},{"koKR","en"}}) do
+        {"frFR","fr"},{"deDE","de"},{"ptBR","pt"},{"ptPT","pt"},{"plPL","pl"},{"ruRU","ru"},{"koKR","ko"},{"jaJP","en"}}) do
         GetLocale=function() return pair[1] end
         local ns=env.login({language="auto",attachToTracker=false,followPolestar=false,followRestedXP=false})
         assert(ns.Locale.GetUI()==pair[2],"native UI detection "..pair[1])
@@ -30,9 +30,9 @@ return function(env)
     end
     local savedHistory=ns.History.New({model})
     local historyCount=#ns.history.entries
-    local header={es="Lore",en="Lore",fr="Histoire",de="Hintergrund",pt="História",pl="Lore",ru="История"}
-    local show={es="Mostrar el relato",en="Show story",fr="Afficher le récit",de="Geschichte anzeigen",pt="Mostrar história",pl="Pokaż opowieść",ru="Показать историю"}
-    for _, language in ipairs({"es","en","fr","de","pt","pl","ru"}) do
+    local header={es="Lore",en="Lore",fr="Histoire",de="Hintergrund",pt="História",pl="Lore",ru="История",ko="세계관"}
+    local show={es="Mostrar el relato",en="Show story",fr="Afficher le récit",de="Geschichte anzeigen",pt="Mostrar história",pl="Pokaż opowieść",ru="Показать историю",ko="이야기 표시"}
+    for _, language in ipairs({"es","en","fr","de","pt","pl","ru","ko"}) do
         for _, choice in ipairs(ns.Options.uiLanguageChoices) do
             if choice.language==language then choice.scripts.OnClick(choice) end
         end
@@ -82,5 +82,78 @@ return function(env)
     assert(migrated.db.uiLanguage=="de","previous explicit interface preference preserved on upgrade")
     local repaired=env.login({uiLanguage="invalid",language="auto",attachToTracker=false,followPolestar=false,followRestedXP=false})
     assert(repaired.db.uiLanguage=="auto","invalid persisted UI preference repaired")
-    print("PASS: native UI detection, independent saved language choices, all six interfaces, key bindings, live archive categories, original-language reader and wrapped options")
+    GetLocale=function() return "koKR" end
+    local korean=env.login({language="en",uiLanguage="en",visible=false,attachToTracker=false,followPolestar=false,followRestedXP=false})
+    local function choice(choices,language)
+        for _, button in ipairs(choices) do
+            if button.language==language then return button end
+        end
+        error("missing language choice: "..language)
+    end
+    local options=korean.Options
+    local storyKO=choice(options.languageChoices,"ko")
+    local interfaceKO=choice(options.uiLanguageChoices,"ko")
+    assert(storyKO.label:GetText()=="한국어 (베타)" and interfaceKO.label:GetText()=="한국어","Korean choices use distinct native captions")
+    local title,description="클라이언트 제목","게임 클라이언트의 원본 설명입니다."
+    for _, id in ipairs({363,364}) do
+        korean.history:Record(korean.Model.Build({id=id,title=title},"en"))
+    end
+    options:OpenHistory();options.historyPanel:Show();options.historyPanel:SetWidth(320)
+    local count=#korean.history.entries
+    assert(not korean.db.visible and options.historyByKey["quest:363"].body:GetText()==korean.Narratives[363].en,"archive starts in English while tracker is hidden")
+    storyKO.scripts.OnClick(storyKO)
+    assert(korean.Locale.GetUI()=="en" and korean.Locale.Get()=="ko","Korean story leaves English UI selected")
+    local row=options.historyByKey["quest:363"]
+    assert(row.title:GetText()==title and row.body:GetText()==korean.NarrativeTranslations.ko[363] and #row.spans==0,"hidden tracker does not delay Korean archive or invent links")
+    assert(#korean.history.entries==count,"Korean relocalization does not add history rows")
+    local lastBottom=0
+    for _, historyRow in ipairs(options.historyRows) do
+        assert(historyRow.y>=lastBottom,"narrow Korean history rows do not overlap")
+        assert(historyRow.height>=historyRow.bodyTop+historyRow.body:GetStringHeight(),"Korean archive row reaches its last line")
+        lastBottom=historyRow.y+historyRow.height
+    end
+    assert(options.historyContent:GetHeight()>=lastBottom,"narrow Korean archive reaches its last row")
+    interfaceKO.scripts.OnClick(interfaceKO)
+    assert(korean.Locale.GetUI()=="ko" and korean.Locale.Get()=="ko","Korean interface preserves Korean story")
+    korean.API.superTracked=function() return 363 end
+    korean.API.isActive=function(id) return id==363 end
+    korean.API.isLogVisible=function() return false end
+    korean.API.Read=function(id) return {id=id,title=title,description=description,sourceLocale="koKR"} end
+    korean.API.ReadOriginal=korean.API.Read
+    korean.SetVisible(true)
+    korean.Window:SetMinimized(false)
+    korean.QueueRefresh();env.tick(0.2)
+    local live=korean.history.live
+    assert(korean.Window.title:GetText()==title and korean.Window.body:GetText()==korean.NarrativeTranslations.ko[363],
+        ("live tracker shows the Korean bank and client title (client=%s, focus=%s, kind=%s, guard=%s)"):format(
+            tostring(korean.locale),tostring(korean.FocusedQuestID()),tostring(live and live.kind),tostring(live and live.guardRejected)))
+    assert(#korean.Window.entitySpans==0,"Korean live body has no encyclopedia links")
+    for _, entry in ipairs(korean.db.history) do
+        assert(not entry.description and not entry.body:find(description,1,true),"archive does not store original client text")
+    end
+    korean.FullText:Open(363)
+    assert(korean.FullText.title:GetText()==title and korean.FullText.body:GetText():find(description,1,true),"Korean reader preserves original client text")
+    korean.FullText:Close()
+    assert(korean.Updates:Notes()==korean.Updates:Notes("en") and korean.Updates:Changelog()==korean.Updates:Changelog("en"),"Korean UI uses English release notes")
+    local storyEN=choice(options.languageChoices,"en")
+    storyEN.scripts.OnClick(storyEN);env.tick(0.2)
+    assert(korean.Locale.GetUI()=="ko" and korean.Window.body:GetText()==korean.Narratives[363].en,"English story returns while UI stays Korean")
+    local deathknell=false
+    for _, span in ipairs(korean.Window.entitySpans) do
+        if span.id=="place:deathknell" then deathknell=true end
+    end
+    assert(deathknell,"link matching follows the English summary language")
+    storyKO.scripts.OnClick(storyKO)
+    local interfaceEN=choice(options.uiLanguageChoices,"en")
+    interfaceEN.scripts.OnClick(interfaceEN)
+    local reload=env.login(korean.db)
+    GetLocale=originalGetLocale
+    assert(reload.Locale.GetUI()=="en" and reload.Locale.Get()=="ko","Korean story and English UI survive reload")
+    for _, button in ipairs(reload.Options.uiLanguageChoices) do
+        assert(button.checked==(button.language=="en"),"only saved English UI is checked")
+    end
+    for _, button in ipairs(reload.Options.languageChoices) do
+        assert(button.checked==(button.language=="ko"),"only saved Korean story is checked")
+    end
+    print("PASS: eight native interfaces, independent saved language choices, wrapped settings, Korean live/archive and original-language reader")
 end
