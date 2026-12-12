@@ -10,7 +10,7 @@ En **Opciones → AddOns → QuestLore** puedes elegir el idioma del resumen. El
 
 Los resúmenes en francés, alemán, portugués de Brasil, ruso y coreano se traducen desde el inglés y conservan los nombres propios en inglés dentro del resumen. El título mostrado se obtiene del cliente en el idioma del juego, independientemente del idioma elegido para el resumen. Son traducciones automáticas provisionales con comprobaciones y correcciones parciales; no se presentan como textos originales oficiales de esos idiomas. El aviso de las opciones explica esta diferencia.
 
-Con un cliente `koKR`, la interfaz automática usa coreano y los relatos automáticos siguen en inglés. Elige **한국어 (베타)** para los resúmenes en coreano. Las introducciones y las notas de versión quedan en inglés, y los resúmenes en coreano no tienen enlaces a la enciclopedia. Consulta [la cobertura y los límites de la beta](docs/LANGUAGES.md#korean-quest-summaries-beta).
+Con un cliente `koKR`, la interfaz automática usa coreano y los relatos automáticos siguen en inglés. Elige **한국어 (베타)** para leer los resúmenes, las introducciones y la enciclopedia en coreano. La interfaz en coreano también muestra las notas de versión traducidas. Consulta [la cobertura y los límites de la beta](docs/LANGUAGES.md#korean-localization-beta).
 
 ## Leer texto completo
 
@@ -22,7 +22,7 @@ El texto completo usa el **idioma del cliente del juego**, aunque hayas elegido 
 
 ## Ventana y opciones
 
-La enciclopedia incluye **2,163 entidades y 15,141 artículos** en siete idiomas; no incluye artículos en coreano. Las fichas en francés, alemán, portugués de Brasil y ruso son traducciones provisionales del inglés y conservan sus nombres propios, títulos y alias. Los nombres reconocidos en los resúmenes, el historial y las introducciones aparecen en amarillo, sin subrayado. Al pulsarlos se abre su ficha en el idioma del relato, con vínculos a otras entradas relacionadas y sin cambiar la misión activa. El lector se puede mover, redimensionar y desplazar; no tiene un índice para navegar libremente.
+La enciclopedia incluye **2,163 entidades y 17,304 artículos** en ocho idiomas. Las fichas en francés, alemán, portugués de Brasil, ruso y coreano son traducciones provisionales del inglés y conservan sus nombres propios, títulos y alias. Los nombres reconocidos en los resúmenes, el historial y las introducciones aparecen en amarillo, sin subrayado. Al pulsarlos se abre su ficha en el idioma del relato, con vínculos a otras entradas relacionadas y sin cambiar la misión activa. El lector se puede mover, redimensionar y desplazar; no tiene un índice para navegar libremente.
 
 Las fichas emplean nombres de las fuentes originales de cada idioma y evitan revelar identidades ocultas o desenlaces posteriores. Los nombres sin una identificación revisada permanecen como texto normal. Consulta la [cobertura y las fuentes](docs/ENCYCLOPEDIA.md).
 

@@ -37,7 +37,7 @@ articles by AI authors after raw automatic-translation experiments failed
 semantic review. English proper names and article titles are retained. They
 are not official localized client descriptions or native-human-certified prose.
 
-## Korean quest summaries (beta)
+## Korean localization (beta)
 
 The Korean bank covers all 5,259 quest summaries. It was drafted offline from
 QuestLore's English summaries at `25e3f69e1304851e538de2f755f2f2aac3e56d2e`
@@ -61,10 +61,26 @@ still uses English. To read Korean summaries, choose **한국어 (베타)** unde
 language**. Choose **한국어** under **Interface language** to use Korean menus
 with another game locale. The settings are saved separately per character.
 
-Race/class introductions and release-note bodies fall back to English. Korean
-summaries have no encyclopedia links; selecting an English summary restores its
-English links independently of the interface setting. The original quest reader
-still shows game-client text.
+Korean story language also includes all 90 race/class introductions and 2,163
+encyclopedia articles based on QuestLore's English text. All introductions had
+AI-assisted editing against the source. The articles were drafted offline with
+HY-MT1.5-1.8B, then checked for coverage, script, paragraph breaks and protected
+name spans from the English alias matcher. AI-assisted bilingual spot checks
+covered 99 articles, including rejected drafts; this was not a fluent-human review.
+Retained English names remain clickable when followed by Korean particles or
+wrapped in `「」`. The encyclopedia follows the story language, not the interface
+language.
+
+Korean interface language includes the installed release notes and the five-release
+archive. Historical notes describe their respective releases. The original quest
+reader still shows game-client text.
+
+A later AI-assisted review compared 743 quest summaries, 266 articles, all 90
+introductions, and all six release notes with the English source. It checked
+flagged terms, sampled unflagged entries, and reviewed related entries when a
+sample exposed an error. It corrected 528 summaries, 215 articles, and one
+release note. This was a targeted review, not a full review of every translation
+or a fluent-human sign-off.
 
 Layout was tested with the Lua UI harness, not in the Forever client. Hangul
 rendering on Korean and non-Korean clients is unverified; QuestLore uses the
@@ -74,10 +90,11 @@ reporting awkward phrasing or missing glyphs with the quest ID and game locale.
 ## Encyclopedia languages
 
 All 2,163 encyclopedia entities have articles in English, Latin American Spanish,
-French, German, Brazilian Portuguese, Polish and Russian. An article opens in the language of the
-narrative link, independently of the interface language. Related article links
-retain that language. French, German, Brazilian Portuguese and Russian are provisional translations
-of the English articles; their titles, aliases and proper names remain English.
+French, German, Brazilian Portuguese, Polish, Russian and Korean. An article
+opens in the language of the narrative link, independently of the interface
+language. Related article links retain that language. French, German, Brazilian
+Portuguese, Russian and Korean are provisional translations of the English
+articles; their titles, aliases and proper names remain English.
 They are not official localized game descriptions. Their links reuse the same
 reviewed English identity scopes and do not grant ambiguous names wider access.
 

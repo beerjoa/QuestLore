@@ -104,7 +104,14 @@ return function(env)
     storyKO.scripts.OnClick(storyKO)
     assert(korean.Locale.GetUI()=="en" and korean.Locale.Get()=="ko","Korean story leaves English UI selected")
     local row=options.historyByKey["quest:363"]
-    assert(row.title:GetText()==title and row.body:GetText()==korean.NarrativeTranslations.ko[363] and #row.spans==0,"hidden tracker does not delay Korean archive or invent links")
+    assert(row.title:GetText()==title and row.body:GetText()==korean.NarrativeTranslations.ko[363],"hidden tracker does not delay Korean archive")
+    local function linksDeathknell(spans, language)
+        for _, span in ipairs(spans) do
+            if span.id=="place:deathknell" and span.language==language then return true end
+        end
+        return false
+    end
+    assert(linksDeathknell(row.spans,"ko"),"Korean archive has Korean encyclopedia links while interface is English")
     assert(#korean.history.entries==count,"Korean relocalization does not add history rows")
     local lastBottom=0
     for _, historyRow in ipairs(options.historyRows) do
@@ -127,14 +134,15 @@ return function(env)
     assert(korean.Window.title:GetText()==title and korean.Window.body:GetText()==korean.NarrativeTranslations.ko[363],
         ("live tracker shows the Korean bank and client title (client=%s, focus=%s, kind=%s, guard=%s)"):format(
             tostring(korean.locale),tostring(korean.FocusedQuestID()),tostring(live and live.kind),tostring(live and live.guardRejected)))
-    assert(#korean.Window.entitySpans==0,"Korean live body has no encyclopedia links")
+    assert(linksDeathknell(korean.Window.entitySpans,"ko"),"Korean live body links to the Korean article")
     for _, entry in ipairs(korean.db.history) do
         assert(not entry.description and not entry.body:find(description,1,true),"archive does not store original client text")
     end
     korean.FullText:Open(363)
     assert(korean.FullText.title:GetText()==title and korean.FullText.body:GetText():find(description,1,true),"Korean reader preserves original client text")
     korean.FullText:Close()
-    assert(korean.Updates:Notes()==korean.Updates:Notes("en") and korean.Updates:Changelog()==korean.Updates:Changelog("en"),"Korean UI uses English release notes")
+    assert(korean.Updates:Notes()==korean.ReleaseNotes.notes.ko and korean.Updates:Notes()~=korean.Updates:Notes("en"),"Korean UI uses Korean release notes")
+    assert(korean.Updates:Changelog():find(korean.ReleaseNotes.notes.ko,1,true),"Korean changelog includes the installed release")
     local storyEN=choice(options.languageChoices,"en")
     storyEN.scripts.OnClick(storyEN);env.tick(0.2)
     assert(korean.Locale.GetUI()=="ko" and korean.Window.body:GetText()==korean.Narratives[363].en,"English story returns while UI stays Korean")

@@ -7,6 +7,7 @@
     "de": "Neues in QuestLore 0.18.0-beta6\n\n- Die Option „Schaltfläche für vollständigen Questtext anzeigen“ ist standardmäßig aktiviert und wird pro Charakter gespeichert.\n- Die Schaltfläche lässt sich in Zusammenfassung und Verlauf ohne Questwechsel ausblenden. Vorschauen ohne Zusammenfassung bleiben anklickbar.",
     "pt": "Novidades do QuestLore 0.18.0-beta6\n\n- Adicionada a opção de mostrar o botão de texto completo, ativada por padrão e salva por personagem.\n- O botão pode ser ocultado no resumo e no histórico sem mudar a missão selecionada. Prévias de missões sem resumo continuam clicáveis.",
     "pl": "Nowości w QuestLore 0.18.0-beta6\n\n- Dodano zapisywaną osobno dla postaci opcję pokazywania przycisku pełnego tekstu questa, domyślnie włączoną.\n- Przycisk można ukryć w opowieści i historii bez zmiany wybranego questa. Podglądy questów bez streszczenia pozostają klikalne.",
-    "ru": "Что нового в QuestLore 0.18.0-beta6\n\n- Добавлена настройка показа кнопки полного текста задания. Она включена по умолчанию и сохраняется отдельно для каждого персонажа.\n- Кнопку можно скрыть в истории и кратком описании без смены задания. Предпросмотр заданий без краткой истории остаётся доступным по нажатию."
+    "ru": "Что нового в QuestLore 0.18.0-beta6\n\n- Добавлена настройка показа кнопки полного текста задания. Она включена по умолчанию и сохраняется отдельно для каждого персонажа.\n- Кнопку можно скрыть в истории и кратком описании без смены задания. Предпросмотр заданий без краткой истории остаётся доступным по нажатию.",
+    "ko": "QuestLore 0.18.0-beta6 변경 사항\n\n- 캐릭터별로 저장되는 「전체 내용 버튼 표시」 옵션을 추가했습니다. 기본값은 켜짐입니다.\n- 선택한 퀘스트를 바꾸지 않고도 세계관 창과 기록에서 이 버튼을 숨기거나 다시 표시할 수 있습니다. 요약이 없는 퀘스트의 미리보기는 계속 클릭할 수 있습니다."
   }
 }

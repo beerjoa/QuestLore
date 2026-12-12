@@ -21,9 +21,10 @@ function Encyclopedia:SaveGeometry()
 end
 -- Index localized aliases by their first three bytes. Matching visits only word
 -- starts in the displayed text, not every alias in the encyclopedia.
-local localized={es=Encyclopedia.entries,en={},fr={},de={},pt={},pl={},ru={}}
+local localized={es=Encyclopedia.entries,en={},fr={},de={},pt={},pl={},ru={},ko={}}
 local indexes={es={},en={}}
 local englishOwners,polishAmbiguousForms
+local translations={"fr","de","pt","pl","ru","ko"}
 local polishEndings={"owi","em","a"}
 local polishApostrophes={"", "'", "’", "‘"}
 local function polishStemEligible(alias,apostrophe)
@@ -36,9 +37,10 @@ for id,entry in pairs(Encyclopedia.entries) do
         local english=entry.en
         english.kind=entry.kind;english.references=entry.references;english.questIDs=entry.questIDs
         localized.en[id]=english
-        for _,language in ipairs({"fr","de","pt","pl","ru"}) do
+        for _,language in ipairs(translations) do
             local translated=entry[language]
             if translated then
+                if language=="ko" then translated.title=english.title end
                 translated.kind=entry.kind;translated.references=entry.references;translated.questIDs=entry.questIDs
                 translated.aliases=english.aliases;translated.aliasQuestIDs=english.aliasQuestIDs
                 localized[language][id]=translated
@@ -89,7 +91,7 @@ end
 englishOwners=nil
 -- These translations deliberately retain English proper names. Reuse their
 -- immutable index and identity rules rather than allocating additional indexes.
-for _,language in ipairs({"fr","de","pt","pl","ru"}) do
+for _,language in ipairs(translations) do
     if next(localized[language]) then indexes[language]=indexes.en end
 end
 Encyclopedia.localized=localized
@@ -97,6 +99,7 @@ local function word(character) return character~="" and character:find("[%w_\128
 local apostrophes={"'","’","‘"}
 local punctuation={"—","–","…","«","»","“","”","¡","¿","\194\160"}
 local function leftBoundary(text,first,language)
+    if language=="ko" and text:sub(first-#"「",first-1)=="「" then return true end
     for _,mark in ipairs(apostrophes) do
         if text:sub(first-#mark,first-1)==mark then
             -- French elisions precede proper names (l'Alliance, d'Orgrimmar).
@@ -116,6 +119,14 @@ local function leftBoundary(text,first,language)
     return not word(text:sub(first-1,first-1))
 end
 local function rightBoundary(text,last,language)
+    -- Korean particles attach directly to the retained English name (Thrall은).
+    -- Split at a Hangul syllable, not at an arbitrary non-ASCII byte.
+    if language=="ko" then
+        if text:sub(last+1,last+#"」")=="」" then return true end
+        local a,b,c=text:byte(last+1,last+3)
+        if c and b>=0x80 and b<=0xBF and c>=0x80 and c<=0xBF and
+            ((a==0xEA and b>=0xB0) or a==0xEB or a==0xEC or (a==0xED and (b<0x9E or (b==0x9E and c<=0xA3)))) then return true end
+    end
     -- German proper names may take a bare genitive s (Orgrimmars, Thralls).
     -- Only one terminal s qualifies; other languages and longer word suffixes
     -- keep literal boundaries. The linked span remains the canonical name.

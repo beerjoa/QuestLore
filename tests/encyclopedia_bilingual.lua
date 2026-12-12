@@ -16,8 +16,8 @@ return function(env)
         count=count+1
         local english=assert(e.localized.en[id],"every entity has an English article")
         assert(spanish.body~=english.body,"each bilingual article has its own localized text")
-        for _,language in ipairs({"es","en","fr","de","pt","pl","ru"}) do
-            local entry=assert(e.localized[language][id],"every canonical entity exists in all seven languages")
+        for _,language in ipairs({"es","en","fr","de","pt","pl","ru","ko"}) do
+            local entry=assert(e.localized[language] and e.localized[language][id],"missing "..language.." article: "..id)
             assert(entry.title~="" and #entry.body>=24,"every article has substantive text")
             if language~="es" and language~="en" then
                 assert(entry.title==english.title and entry.body~=english.body,"translated prose retains its English proper-name title")
@@ -133,11 +133,64 @@ return function(env)
     for _,span in ipairs(e.FindSpans("Gareka Bandariona","pl",96896)) do
         assert(span.id~="npc:garek-badlands","Polish inflections cannot merge the Bandarion hero with Badlands Garek")
     end
+    local koreanBody="Orgnil은 Durotar를 지킵니다."
+    local koreanSpans=e.FindSpans(koreanBody,"ko",806)
+    assert(#koreanSpans==2 and koreanSpans[1].id=="npc:3142"
+        and koreanBody:sub(koreanSpans[1].first,koreanSpans[1].last)=="Orgnil", "Korean particles preserve canonical link spans")
+    assert(#e.FindSpans("Orgnilson을 만납니다.","ko",806)==0,"Korean matching does not link part of an English name")
+    assert(#e.FindSpans("Gorn을 만납니다.","ko",999999)==0 and #e.FindSpans("Gorn을 만납니다.","ko",782)==1,
+        "Korean particles cannot broaden a scoped identity")
+    assert(e:Open("npc:3142","ko") and e.body:GetText()==e.localized.ko["npc:3142"].body,"Korean article opens in Korean")
+    local koreanTarget
+    for i=1,e.rich.used do
+        if e.rich.words[i].entityID then koreanTarget=e.rich.words[i].entityButton;break end
+    end
+    assert(koreanTarget,"Korean article keeps contextual links")
+    koreanTarget.scripts.OnClick()
+    assert(e.language=="ko" and e.body:GetText()==e.localized.ko[e.currentID].body,"Korean cross-reference preserves language")
+    local quotedQuest
+    for _,case in ipairs({
+        {94223,"object:skeleton-key"}, {94291,"object:dark-iron-bomb"}, {94320,"npc:arthas"},
+        {94332,"object:skeleton-key"}, {94344,"organization:gordok"},
+    }) do
+        local model=ns.Model.Build({id=case[1],title="Client title"},"ko")
+        local spans=e.FindSpans(model.body,model.language,model.id)
+        assert(#spans==1 and spans[1].id==case[2] and spans[1].language=="ko",
+            "quoted Korean quest retains its canonical link: "..case[1])
+        if case[1]==94291 then quotedQuest=model end
+    end
+    assert(#e.FindSpans("「Orgnil」","en",806)==0,"Korean quote boundaries do not affect English")
+    assert(#e.FindSpans("「Gorn」","ko",999999)==0 and #e.FindSpans("「Gorn」","ko",782)==1,
+        "Korean quotation marks cannot broaden a scoped identity")
+    assert(#e.FindSpans("「Orgnilson」","ko",806)==0,"Korean quote boundaries cannot match a partial English name")
+    assert(#e.FindSpans("Orgnil\234\176\065","ko",806)==0,"invalid UTF-8 cannot create a Korean boundary")
+    ns.Window:Render(quotedQuest)
+    local bombTarget
+    for i=1,ns.Window.justified.used do
+        local word=ns.Window.justified.words[i]
+        if word.entityID=="object:dark-iron-bomb" then bombTarget=word.entityButton;break end
+    end
+    assert(bombTarget,"quoted Korean name appears as a clickable link")
+    local currentID,currentKey=ns.Window.currentID,ns.Window.currentKey
+    bombTarget.scripts.OnClick()
+    assert(e.currentID=="object:dark-iron-bomb" and e.language=="ko","quoted link opens Korean article")
+    assert(ns.Window.currentID==currentID and ns.Window.currentKey==currentKey,"quoted link preserves the focused quest")
+    ns.Locale.Set("ko")
+    local introduction=ns.Origins.Build({race="Gnome",class="WARLOCK",faction="Alliance"})
+    ns.Window:Render(introduction)
+    local originTarget
+    for i=1,ns.Window.justified.used do
+        local word=ns.Window.justified.words[i]
+        if word.entityID=="place:gnomeregan" then originTarget=word.entityButton;break end
+    end
+    assert(originTarget,"Gnome Warlock introduction has a clickable Gnomeregan link")
+    originTarget.scripts.OnClick()
+    assert(e.language=="ko" and e.currentID=="place:gnomeregan","Korean introduction click stays Korean")
     assert(not e:Open("npc:3142","it"),"unsupported encyclopedia language cannot silently show another language")
     assert(#e.FindSpans(body,"it",806)==0,"unsupported language has no accidental fallback index")
     ns.Window:Render({key="origin:test",title="Your place in Azeroth",body="The Horde has a place for your people.",language="en",kind="origins"})
     assert(ns.Window.entitySpans and #ns.Window.entitySpans>0,"opening stories also link known entities")
     assert(not ns.Window.fullTextButton:IsShown(),"encyclopedia links do not expose original quest text for an introduction")
     assert(e.index==nil and e.notice==nil,"expanded encyclopedia does not reintroduce free browsing")
-    print("PASS: seven-language encyclopedia; "..count.." canonical identities; "..checks.." localized alias checks; language-preserving narrative and article links")
+    print("PASS: eight-language encyclopedia; "..count.." canonical identities; "..checks.." localized alias checks; language-preserving narrative and article links")
 end

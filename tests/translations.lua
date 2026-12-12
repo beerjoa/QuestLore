@@ -39,7 +39,7 @@ print("PASS: 26,295 translated quest summaries and 450 introductions; exhaustive
 -- Lua 5.1 has no UTF-8 library. Validate the decoded value so escaping
 -- cannot hide invalid bytes or unexpected script. Allow Hangul, printable
 -- ASCII (including English names), and the corpus's typographic quotes.
-local function hasValidHangul(text)
+local function hasValidHangul(text, extendedPunctuation)
     local index, hangul = 1, false
     while index <= #text do
         local first = text:byte(index)
@@ -58,7 +58,8 @@ local function hasValidHangul(text)
         if value >= 0xAC00 and value <= 0xD7A3 then
             hangul = true
         elseif not ((value >= 0x20 and value <= 0x7E) or value == 0x2018 or value == 0x2019
-            or value == 0x201C or value == 0x201D or value == 0x300C or value == 0x300D) then
+            or value == 0x201C or value == 0x201D or value == 0x300C or value == 0x300D
+            or (extendedPunctuation and (value == 10 or value == 0x00B7 or value == 0x2013 or value == 0x2014 or value == 0x2026))) then
             return false
         end
         index = index + size
@@ -145,7 +146,50 @@ for id,body in pairs(ns.NarrativeTranslations.ko) do
     assert(model.kind=="story" and model.body==body and model.language=="ko" and model.requestedLanguage=="ko" and not model.translationFallback,"Korean selected bank: "..id)
     assert(model.title=="클라이언트 제목","Korean summary preserves client title: "..id)
 end
-local intro=ns.Origins.Build({race="Scourge",class="PRIEST",faction="Horde"})
-assert(intro.language=="en" and intro.requestedLanguage=="ko" and intro.translationFallback
-    and intro.body==ns.OriginStories.en["Scourge:PRIEST"],"Korean introductions fall back to English")
-print("PASS: 5,259 Korean quest summaries; exact IDs and row order, UTF-8/Hangul, client titles and English introduction fallback")
+load("Origins_ko.lua")
+local intros=assert(ns.OriginTranslations.ko,"missing Korean introductions")
+assert(count(intros)==count(ns.OriginStories.en),"Korean introduction count matches English")
+for key,english in pairs(ns.OriginStories.en) do
+    local body=intros[key]
+    assert(type(body)=="string" and body~=english and hasValidHangul(body),"valid Korean introduction: "..key)
+    local culture,class=key:match("^(.*):([^:]+)$")
+    local race,faction=culture:match("^([^:]+):([^:]+)$")
+    local intro=ns.Origins.Build({race=race or culture,class=class,faction=faction})
+    assert(intro.language=="ko" and intro.requestedLanguage=="ko" and not intro.translationFallback
+        and intro.body==body,"Korean introduction selected: "..key)
+end
+local intro=ns.Origins.Build({race="Gnome",class="WARLOCK",faction="Alliance"})
+assert(intro.body:find("Gnomeregan",1,true) and intro.body:find("흑마법사",1,true),
+    "Gnome Warlock introduction preserves its place and class")
+intros["Gnome:WARLOCK"]=nil
+local fallback=ns.Origins.Build({race="Gnome",class="WARLOCK",faction="Alliance"})
+assert(fallback.language=="en" and fallback.requestedLanguage=="ko" and fallback.translationFallback
+    and fallback.body==ns.OriginStories.en["Gnome:WARLOCK"],"future missing Korean introduction still falls back to English")
+print("PASS: 5,259 Korean quest summaries and 90 introductions; exact coverage, UTF-8/Hangul, selection and fallback")
+
+load("Encyclopedia_Data.lua");load("Encyclopedia_ko.lua")
+assert(count(ns.EncyclopediaData)==2163,"Korean encyclopedia covers the entire catalogue")
+for id,entry in pairs(ns.EncyclopediaData) do
+    local body=entry.ko and entry.ko.body
+    assert(type(body)=="string" and body~=entry.en.body and hasValidHangul(body,true),"valid Korean encyclopedia article: "..id)
+    local _,sourceBreaks=entry.en.body:gsub("\n","")
+    local _,translatedBreaks=body:gsub("\n","")
+    assert(translatedBreaks==sourceBreaks,"Korean article retains source paragraph breaks: "..id)
+    assert(not body:find("ZXQ",1,true) and not body:find("<unk>",1,true) and not body:find("__P%d"),"unresolved Korean article marker: "..id)
+end
+for _,case in ipairs({
+    {"npc:alamar-grimm","흑마법사","무기들을 가르치"},
+    {"npc:abominable-greench","노움","녹색 인형"},
+    {"npc:danitha-morr","성기사","파일드인"},
+    {"npc:hogger","놀","녹룬"},
+}) do
+    local body=ns.EncyclopediaData[case[1]].ko.body
+    assert(body:find(case[2],1,true) and not body:find(case[3],1,true),"Korean article preserves its subject: "..case[1])
+end
+load("ReleaseNotes.lua")
+local function assertKoreanNotes(notes)
+    assert(type(notes.ko)=="string" and notes.ko~=notes.en and hasValidHangul(notes.ko,true),"valid Korean release notes")
+end
+assertKoreanNotes(ns.ReleaseNotes.notes)
+for _,release in ipairs(ns.ReleaseNotes.history) do assertKoreanNotes(release.notes) end
+print("PASS: Korean encyclopedia bodies and installed release archive; UTF-8/Hangul and no English fallback")

@@ -1,12 +1,12 @@
 # Encyclopedia languages
 
-QuestLore bundles **2,163 entities and 15,141 reference articles** across seven languages. English and Latin American Spanish are source-based authored banks; French, German, Brazilian Portuguese and Russian are provisional English-based translations that retain English names. Polish articles are directly translated by AI authors from the complete English articles after two raw MT methods failed semantic review. They retain English names and do not claim native-human review. Each person, place, organization, object, people, event or concept has a stable canonical ID, localized names and aliases, and one article per language. The reference text describes the entity itself rather than repeating quest instructions.
+QuestLore bundles **2,163 entities and 17,304 reference articles** across eight languages. English and Latin American Spanish are source-based authored banks; French, German, Brazilian Portuguese, Russian and Korean are provisional English-based translations that retain English names. Polish articles are directly translated by AI authors from the complete English articles after two raw MT methods failed semantic review. They retain English names and do not claim native-human review. Each person, place, organization, object, people, event or concept has a stable canonical ID, localized names and aliases, and one article per language. The reference text describes the entity itself rather than repeating quest instructions.
 
 ## Reading and navigation
 
 Recognized names appear in yellow, without underlines, in quest narratives, the newest-first history feed and race/class introductions. Clicking opens the corresponding article in the narrative language. Related names inside articles open articles in that same language. Interface labels follow the independently selected interface language.
 
-The reader is movable, resizable and scrollable. There is no entry index, settings launcher or availability subtitle. Opening an article does not change the focused quest or create a history record. French, German, Portuguese and Polish narratives open their corresponding translated article, with English names retained. Original quest text and literal previews remain unchanged.
+The reader is movable, resizable and scrollable. There is no entry index, settings launcher or availability subtitle. Opening an article does not change the focused quest or create a history record. French, German, Portuguese, Polish, Russian and Korean narratives open their corresponding translated article, with English names retained. Original quest text and literal previews remain unchanged.
 
 ## Identity and chronology
 
@@ -20,7 +20,7 @@ The private source banks under `research/encyclopedia/entries-*.json` record evi
 
 `tools/audit_encyclopedia_translations.py` verifies completeness, source hashes and protected English names for the additional languages. `tools/build_encyclopedia.py` validates all seven languages, canonical identities, explicit aliases, source references and cross-references, then generates `QuestLore/Encyclopedia_Data.lua`. `tools/audit_encyclopedia.py` checks name attestation and snapshot integrity. Name attestation alone does not independently validate every biographical sentence; the source-based editorial reviews are recorded separately.
 
-The Lua 5.1 suite checks seven-language links, article navigation, ambiguous names, scoped aliases, punctuation, overlapping phrases, language separation, history and layout behavior. Runtime coverage reports examine all 5,259 narratives and 90 introduction variants per language. All encyclopedia data is local: no web requests, AI calls, new polling timer or gameplay text collection is introduced.
+The Lua 5.1 suite checks eight-language links, article navigation, ambiguous names, scoped aliases, punctuation, overlapping phrases, language separation, history and layout behavior. The Korean overlay in `QuestLore/Encyclopedia_ko.lua` supplies bodies for the same canonical IDs and reuses English titles, aliases and identity scopes. Runtime coverage reports examine all 5,259 narratives and 90 introduction variants per language. All encyclopedia data is local: no web requests, AI calls, new polling timer or gameplay text collection is introduced.
 
 The encyclopedia does not store original text from completed quests. Full quest text remains available only for active quests under the existing session-only reader policy.
 

@@ -552,7 +552,7 @@ equal(ns.Window.currentID,99,"reopening reads current quest after hidden changes
 ns.SetVisible(false)
 ns.db.position={x=200,y=80}
 local reloaded = {}
-for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
+for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Encyclopedia_ko.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
     loadModule(file,reloaded)
 end
 local reloadEvents=frames[#frames]
@@ -570,7 +570,7 @@ equal(reloaded.Window.body.fontSize,18,"font size survives a reload")
 QuestLoreCharacterDB=nil
 logged={};tracked=0
 local fresh={}
-for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
+for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Encyclopedia_ko.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
     loadModule(file,fresh)
 end
 local freshEvents=frames[#frames]
@@ -714,7 +714,7 @@ window:SetMinimized(true)
 local function loginCharacter(db)
     QuestLoreCharacterDB=db
     local character={}
-    for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Narratives_ko.lua","Origins_Stories.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
+    for _,file in ipairs({"Text.lua","Locale.lua","Encyclopedia_Data.lua","Encyclopedia_ko.lua","Stories.lua","Stories_Undead.lua","Stories_ForeverTirisfal.lua","Narratives.lua","Narratives_pl.lua","Narratives_ru.lua","Narratives_ko.lua","Origins_Stories.lua","Origins_ko.lua","Origins.lua","Model.lua","History.lua","QuestAPI.lua","Polestar.lua","RestedXP.lua","Justify.lua","Encyclopedia.lua","FullText.lua","ReleaseNotes.lua","Updates.lua","Window.lua","Tracker.lua","Options.lua","Core.lua"}) do
         loadModule(file,character)
     end
     local event=frames[#frames]

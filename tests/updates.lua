@@ -13,7 +13,7 @@ return function(env)
     end
     assert(#fixture.ReleaseNotes.history==5,"bundle contains exactly the last five releases")
     assert(fixture.ReleaseNotes.history[1].version==version,"installed version leads the archive")
-    for _,language in ipairs({"es","en","fr","de","pt","pl","ru"}) do
+    for _,language in ipairs({"es","en","fr","de","pt","pl","ru","ko"}) do
         local archive=u:Changelog(language)
         for i,entry in ipairs(fixture.ReleaseNotes.history) do
             assert(entry.notes[language],"every archived release is localized")
@@ -91,7 +91,7 @@ return function(env)
     InCombatLockdown=function() return false end
     ns.Updates:SetNoticesEnabled(false)
     assert(not ns.Updates:Notice() and not w.updateNoticeButton:IsShown() and not o.updateNotices.checked,"disabling notifications hides the footer and syncs options")
-    for _,language in ipairs({"es","en","fr","de","pt","pl","ru"}) do
+    for _,language in ipairs({"es","en","fr","de","pt","pl","ru","ko"}) do
         ns.Locale.SetUI(language)
         assert(ns.Updates:Notes()==ns.ReleaseNotes.notes[language],"release notes follow the interface language: "..language)
         assert(o.updatesBody:GetText()==ns.Updates:Changelog(language),"settings panel uses the installed local notes: "..language)
@@ -119,5 +119,5 @@ return function(env)
     pending=env.login(pending.db);env.tick(0.2)
     assert(not pending.Updates:Notice(),"closing a banner stays acknowledged after reload")
     InCombatLockdown,ForeverCore=oldCombat,oldCore
-    print("PASS: installed-only updates, version comparison, fresh/legacy migration, unread reload, acknowledgement, downgrade/reinstall, seven UI languages and five-release archive, settings/combat guards and wrapped independent footer")
+    print("PASS: installed-only updates, version comparison, fresh/legacy migration, unread reload, acknowledgement, downgrade/reinstall, eight UI languages and five-release archive, settings/combat guards and wrapped independent footer")
 end

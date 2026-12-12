@@ -13,7 +13,7 @@
 - Shows the story behind the quest selected in your quest journal or followed through the quest tracker.
 - Includes **5,259 quest narratives in eight languages** across the audited catalog, including Forever-specific quests, without a level cap.
 - Explains the current assignment using information available at that step. The editorial review removes later chain outcomes and unsupported interpretations.
-- Introduces a new level-one character through a single story combining race and class. There are 90 defensive variants per introduction language, including faction-specific Skyborne variants; this does not mean all 90 combinations are playable. Korean uses English introductions.
+- Introduces a new level-one character through a single story combining race and class. There are 90 defensive variants per introduction language, including faction-specific Skyborne variants; this does not mean all 90 combinations are playable.
 - Keeps up to **200 unique stories per character**, accessible exclusively in **Options → AddOns → QuestLore → Story history**, or through **View history** in the main options panel.
 - Reads archived stories separately from live Lore. Selecting an old story never replaces the current quest in the tracker.
 - Opens the current active quest's original description and objectives through **Read full text**, with complete scrolling in the game client's language. Original dialogue is not stored in the story archive.
@@ -29,12 +29,12 @@ Language, font size, attachment preference, detached position and size, encyclop
 
 ## Encyclopedia
 
-The encyclopedia includes **2,163 entities and 15,141 articles across seven languages**. Recognized proper names in supported-language narratives are
+The encyclopedia includes **2,163 entities and 17,304 articles across eight languages**. Recognized proper names in supported-language narratives are
 yellow and clickable, without underlines. Click a name to read an independent
 article about that character, place, organization, object, concept or event.
 The same canonical article is shared across quests, history and opening stories.
 
-French, German, Brazilian Portuguese, Polish and Russian articles are provisional English-based translations that retain English proper names, titles and aliases. Articles follow the narrative language and include contextual links to other
+French, German, Brazilian Portuguese, Polish, Russian and Korean articles are provisional English-based translations that retain English proper names, titles and aliases. Articles follow the narrative language and include contextual links to other
 reviewed entries. Opening an article leaves the active quest unchanged. There is
 no entry index or settings launcher: the reader opens from the name you click.
 It can be moved, resized and scrolled. Original game dialogue remains untouched.
@@ -81,7 +81,7 @@ Open **Options → AddOns → QuestLore** to choose:
 - Whether to attach below the quest tracker.
 - **View history**, opening a continuous, newest-first feed with titles, narratives and separators. Full quest text can be opened while the corresponding quest remains active, without changing the live summary.
 
-On `koKR`, the interface is automatically Korean, but the story language stays English until you choose **한국어 (베타)**. Korean summaries have no encyclopedia links, and release-note bodies remain in English. See [Korean beta coverage and verification limits](docs/LANGUAGES.md#korean-quest-summaries-beta).
+On `koKR`, the interface is automatically Korean, but the story language stays English until you choose **한국어 (베타)**. Korean story language includes quest summaries, race/class introductions and the encyclopedia. Korean interface language also displays Korean release notes. See [Korean beta coverage and verification limits](docs/LANGUAGES.md#korean-localization-beta).
 
 Changing language also updates available archived narratives. History retains completed and abandoned quests, reuses one entry per quest, and preserves its first position. Duplicate entries from older versions are merged automatically. Hidden or minimized narratives are not archived as newly read stories.
 

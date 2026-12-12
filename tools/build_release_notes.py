@@ -3,7 +3,7 @@
 import json,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-LANGUAGES=('es','en','fr','de','pt','pl','ru')
+LANGUAGES=('es','en','fr','de','pt','pl','ru','ko')
 def key(version):
     match=re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)(\d+))?',version)
     assert match,version

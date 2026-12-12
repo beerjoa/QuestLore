@@ -26,6 +26,7 @@ Locale.lua
 ReleaseNotes.lua
 Updates.lua
 Encyclopedia_Data.lua
+Encyclopedia_ko.lua
 Stories.lua
 Stories_Undead.lua
 Stories_ForeverTirisfal.lua
@@ -37,6 +38,7 @@ Narratives_pl.lua
 Narratives_ru.lua
 Narratives_ko.lua
 Origins_Stories.lua
+Origins_ko.lua
 Origins.lua
 Model.lua
 History.lua
