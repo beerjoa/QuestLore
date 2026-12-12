@@ -130,6 +130,12 @@ assertKoreanRowOrder(root.."/QuestLore/Narratives_ko.lua", ns.Narratives)
 load("Narratives_ko.lua")
 local korean=ns.NarrativeTranslations.ko
 assertKoreanBank(korean, ns.Narratives)
+assert(korean[10]:match("^Scrimshank는[^.]+사라졌습니다%.") and korean[10]:find("Fizzledowser는", 1, true),
+    "Korean quest 10: Scrimshank is the missing surveyor")
+assert(korean[2781]:find("유목민 지도자", 1, true) and korean[2781]:find("그의 목에 현상금을 걸고", 1, true),
+    "Korean quest 2781: the company puts a bounty on the nomad leader's head")
+assert(korean[7884]:find("거북 비늘 다리보호구가 필요합니다", 1, true),
+    "Korean quest 7884: Chronos needs turtlescale leggings")
 -- Keep the actor, handoff destination and item explicit in these parallel summaries.
 assert(korean[7627]:find("바퀴는 소환진의", 1, true), "Korean quest 7627: the wheel contains the summoning energy")
 for _,id in ipairs({7905,7926}) do
